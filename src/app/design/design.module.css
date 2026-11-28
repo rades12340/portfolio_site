@@ -1,0 +1,102 @@
+.preview {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-surface-nav);
+  backdrop-filter: blur(var(--blur-nav));
+  border-bottom: 1px solid var(--color-border);
+}
+
+.intro {
+  margin-top: var(--space-4);
+}
+
+.group + .group {
+  margin-top: var(--space-12);
+}
+
+.groupTitle {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.swatch {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.swatchColor {
+  height: 64px;
+}
+
+.tokenName {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.spaceBar {
+  height: 12px;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+.spaceRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.radiusBox {
+  width: 72px;
+  height: 72px;
+  background: var(--color-accent-subtle);
+  border: 1px solid var(--color-accent-border);
+}
+
+.cardDemo {
+  max-width: 360px;
+}
+
+.mediaPlaceholder {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-logo);
+  opacity: 0.4;
+}

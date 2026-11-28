@@ -1,0 +1,95 @@
+/* Page-specific layout only. Visual styling lives in components/ui. */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--space-8);
+}
+
+.hero h1 {
+  animation: fadeInUp 1s ease-out;
+}
+
+.heroLead {
+  margin-bottom: var(--space-10);
+  animation: fadeInUp 1s ease-out 0.2s backwards;
+}
+
+.heroCta {
+  display: flex;
+  gap: var(--space-6);
+  animation: fadeInUp 1s ease-out 0.4s backwards;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-8);
+}
+
+.projectTech {
+  margin-bottom: var(--space-4);
+}
+
+.projectDescription {
+  margin-bottom: var(--space-5);
+}
+
+.contactRow {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.socialLink {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xl);
+  transition: color var(--duration-fast) ease;
+}
+
+.socialLink:hover {
+  color: var(--color-accent);
+}
+
+.footer {
+  padding: var(--space-12);
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+}
