@@ -14,8 +14,7 @@ export type SocialLink = { label: string; href: string };
 /** Entries with an empty `href` are hidden on the site until filled in. */
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/rades12340" },
-  { label: "LinkedIn", href: "" }, // TODO: paste LinkedIn profile URL
-  { label: "Upwork", href: "" }, // TODO: paste Upwork profile URL
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/radisavsavkovic/" },
 ];
 
 export type SkillGroup = { category: string; items: string[] };
