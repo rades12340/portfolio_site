@@ -21,6 +21,7 @@ Live style guide: `/design` (has a dark/light theme toggle).
 - `Card` (+ `Card.Media`, `Card.Body`; `interactive` lifts on hover)
 - `Heading` (`as` sets the semantic level, `size` display|section|card sets the look), `Highlight`
 - `Section` (max-width container, section padding, optional `title`, `centered`)
+- `Stat` (`value`, `label`, `size` sm|lg) inside `StatGroup` (a `<dl>` with equal-width columns)
 - `Tag` (accent|neutral), `TagList` (`gap` sm|md)
 - `Text` (lead|body|muted, `clamp` 1–3)
 

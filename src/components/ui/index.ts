@@ -6,6 +6,8 @@ export { Heading, Highlight } from "./Heading/Heading";
 export type { HeadingProps, HeadingSize } from "./Heading/Heading";
 export { Section } from "./Section/Section";
 export type { SectionProps } from "./Section/Section";
+export { Stat, StatGroup } from "./Stat/Stat";
+export type { StatProps } from "./Stat/Stat";
 export { Tag, TagList } from "./Tag/Tag";
 export type { TagProps } from "./Tag/Tag";
 export { Text } from "./Text/Text";

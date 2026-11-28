@@ -6,6 +6,8 @@ import {
   Heading,
   Highlight,
   Section,
+  Stat,
+  StatGroup,
   Tag,
   TagList,
   Text,
@@ -148,6 +150,20 @@ export default function DesignSystemPage() {
               <Tag variant="neutral">PostgreSQL</Tag>
               <Tag variant="neutral">neutral</Tag>
             </TagList>
+          </div>
+        </Group>
+
+        <Group title="Stat">
+          <div className={styles.stack}>
+            <StatGroup>
+              <Stat value="11s → 180ms" label="p95 render (sm)" />
+              <Stat value="−62%" label="infra spend" />
+              <Stat value="1.2k" label="live sites" />
+            </StatGroup>
+            <StatGroup>
+              <Stat size="lg" value="+3.1pp" label="conversion (lg)" />
+              <Stat size="lg" value="99.98%" label="uptime" />
+            </StatGroup>
           </div>
         </Group>
 
