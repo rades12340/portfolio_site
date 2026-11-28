@@ -74,34 +74,128 @@
   margin-bottom: var(--space-5);
 }
 
-.writingList {
-  list-style: none;
-  border-top: 1px solid var(--color-border);
+/* About */
+.aboutFacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-.writingItem a {
+.factList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.factList dt {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.factList dd {
+  font-size: var(--font-size-md);
+}
+
+.skillGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.skillCategory {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Experience timeline */
+.timeline {
+  list-style: none;
+  border-left: 1px solid var(--color-border);
+}
+
+.role {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 0 var(--space-12) var(--space-8);
+}
+
+.role::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-subtle);
+}
+
+.roleHeader {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--space-6);
-  padding: var(--space-5) 0;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: var(--font-size-lg);
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+}
+
+.roleCompany {
+  margin-bottom: var(--space-1);
+}
+
+.roleContext {
   font-weight: var(--font-weight-medium);
-  transition: color var(--duration-fast) ease;
-}
-
-.writingItem a:hover {
-  color: var(--color-accent);
-}
-
-.writingDate {
-  flex-shrink: 0;
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
+}
+
+.roleDates {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.roleSummary {
+  max-width: 70ch;
+}
+
+.roleDetails summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.roleDetails summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.roleDetails ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 75ch;
+  margin-top: var(--space-3);
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.roleDetails strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.contactEmail {
+  margin-top: var(--space-3);
 }
 
 .contactRow {

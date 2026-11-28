@@ -5,8 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Radisav Savkovic | Senior Software Engineer",
-  description: "Portfolio of Radisav Savkovic, a Senior Software Engineer specializing in building scalable web applications and crafting exceptional user experiences.",
+  title: "Radisav Savkovic | Senior Full-stack JavaScript Developer",
+  description:
+    "Portfolio of Radisav Savkovic, a Senior Full-stack JavaScript Developer working with React, Next.js and Node.js since 2017 — SAP BTP, Neste, Tesco Bank and Howdens Joinery.",
 };
 
 export default function RootLayout({
@@ -16,9 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        {children}
-      </body>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }
