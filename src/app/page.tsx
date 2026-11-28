@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { NavBar } from "@/components/NavBar/NavBar";
 import {
   Button,
@@ -12,10 +11,18 @@ import {
   TagList,
   Text,
 } from "@/components/ui";
-import { personalInfo, projects, skills, writing } from "../data";
+import {
+  education,
+  experience,
+  featuredWork,
+  languages,
+  personalInfo,
+  skillGroups,
+  socials,
+} from "../data";
 import styles from "./page.module.css";
 
-/** "2026-09" → "Sep 2026" */
+/** "2024-04" → "Apr 2024" */
 function formatMonth(yearMonth: string) {
   const [year, month] = yearMonth.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {
@@ -27,10 +34,13 @@ function formatMonth(yearMonth: string) {
 
 const navLinks = [
   { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#writing", label: "Writing" },
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
+
+const yearsInIT = new Date().getFullYear() - personalInfo.experienceSince;
+const visibleSocials = socials.filter((s) => s.href);
 
 export default function Home() {
   return (
@@ -48,7 +58,7 @@ export default function Home() {
             {personalInfo.bio}
           </Text>
           <div className={styles.heroCta}>
-            <Button href="#projects">View Projects</Button>
+            <Button href="#experience">View Experience</Button>
             <Button href="#contact" variant="secondary">
               Get in Touch
             </Button>
@@ -60,81 +70,129 @@ export default function Home() {
             <div className={styles.aboutText}>
               <Text>
                 I&apos;m <strong>{personalInfo.name}</strong>, a{" "}
-                {personalInfo.role} ({personalInfo.location}). I specialize in
-                turning complex problems into simple, beautiful, and intuitive
-                designs.
+                {personalInfo.role} based in {personalInfo.location}. I&apos;ve
+                worked in IT since {personalInfo.experienceSince}, focusing on
+                JavaScript, React.js, Node.js, Next.js, Vue.js and AI.
               </Text>
               <Text>
-                My approach combines technical proficiency with a keen eye for
-                design, ensuring that every project I work on is not only
-                functional but also visually compelling.
+                I&apos;ve delivered for enterprise teams at SAP, Neste, Tesco
+                Bank and Howdens Joinery, working across frontend, backend and
+                DevOps, and translating business requirements into technical
+                solutions in Agile/Scrum teams.
               </Text>
             </div>
-            <TagList>
-              {skills.map((skill) => (
-                <Tag key={skill.name}>{skill.name}</Tag>
-              ))}
-            </TagList>
+            <div className={styles.aboutFacts}>
+              <StatGroup>
+                <Stat size="lg" value={`${yearsInIT}+`} label="years in IT" />
+                <Stat size="lg" value="C1" label="English" />
+              </StatGroup>
+              <dl className={styles.factList}>
+                <div>
+                  <dt>Education</dt>
+                  <dd>
+                    {education.school}, {education.years}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Languages</dt>
+                  <dd>
+                    {languages.map((l) => `${l.name} (${l.level})`).join(", ")}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div className={styles.skillGroups}>
+            {skillGroups.map((group) => (
+              <div key={group.category}>
+                <Heading as="h3" className={styles.skillCategory}>
+                  {group.category}
+                </Heading>
+                <TagList gap="sm">
+                  {group.items.map((item) => (
+                    <Tag key={item}>{item}</Tag>
+                  ))}
+                </TagList>
+              </div>
+            ))}
           </div>
         </Section>
 
-        <Section id="projects" title="Featured Projects">
+        <Section id="work" title="Selected Work">
           <div className={styles.projectsGrid}>
-            {projects.map((project) => (
-              <Card
-                key={project.slug}
-                interactive
-                className={styles.projectCard}
-              >
-                <Card.Media>
-                  <Image src={project.image} alt={project.title} fill />
-                </Card.Media>
+            {featuredWork.map((work) => (
+              <Card key={work.title} interactive className={styles.projectCard}>
                 <Card.Body>
                   <Text variant="muted" className={styles.projectMeta}>
-                    {project.year} · {project.role}
+                    {work.client} · {work.year} · {work.role}
                   </Text>
-                  <Heading as="h3">{project.title}</Heading>
-                  <Text
-                    variant="muted"
-                    clamp={3}
-                    className={styles.projectDescription}
-                  >
-                    {project.tagline}
+                  <Heading as="h3">{work.title}</Heading>
+                  <Text variant="muted" className={styles.projectDescription}>
+                    {work.tagline}
                   </Text>
                   <TagList gap="sm" className={styles.projectTech}>
-                    {project.tech.map((t) => (
+                    {work.tech.map((t) => (
                       <Tag key={t} variant="neutral">
                         {t}
                       </Tag>
                     ))}
                   </TagList>
                   <StatGroup className={styles.projectStats}>
-                    {project.results.map((r) => (
+                    {work.results.map((r) => (
                       <Stat key={r.label} value={r.value} label={r.label} />
                     ))}
                   </StatGroup>
-                  <Button href={project.link} variant="secondary" size="sm">
-                    Learn More
-                  </Button>
                 </Card.Body>
               </Card>
             ))}
           </div>
         </Section>
 
-        <Section id="writing" title="Writing">
-          <ul className={styles.writingList}>
-            {writing.map((post) => (
-              <li key={post.title} className={styles.writingItem}>
-                <a href={post.href}>
-                  <span>{post.title}</span>
-                  <time dateTime={post.date} className={styles.writingDate}>
-                    {formatMonth(post.date)}
-                  </time>
-                </a>
+        <Section id="experience" title="Experience">
+          <ol className={styles.timeline}>
+            {experience.map((role) => (
+              <li key={`${role.company}-${role.start}`} className={styles.role}>
+                <div className={styles.roleHeader}>
+                  <div>
+                    <Heading as="h3" className={styles.roleCompany}>
+                      {role.company}
+                      {role.context && (
+                        <span className={styles.roleContext}>
+                          {" "}
+                          · {role.context}
+                        </span>
+                      )}
+                    </Heading>
+                    <Text variant="muted">{role.title}</Text>
+                  </div>
+                  <Text variant="muted" className={styles.roleDates}>
+                    <time dateTime={role.start}>{formatMonth(role.start)}</time>
+                    {" – "}
+                    <time dateTime={role.end}>{formatMonth(role.end)}</time>
+                  </Text>
+                </div>
+                <Text className={styles.roleSummary}>{role.summary}</Text>
+                <TagList gap="sm">
+                  {role.tech.map((t) => (
+                    <Tag key={t} variant="neutral">
+                      {t}
+                    </Tag>
+                  ))}
+                </TagList>
+                <details className={styles.roleDetails}>
+                  <summary>Highlights ({role.highlights.length})</summary>
+                  <ul>
+                    {role.highlights.map((h) => (
+                      <li key={h.title}>
+                        <strong>{h.title}.</strong> {h.body}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </li>
             ))}
-          </ul>
+          </ol>
         </Section>
 
         <Section id="contact" title="Let's Connect" centered>
@@ -145,24 +203,24 @@ export default function Home() {
           <div className={styles.contactRow}>
             <Button href={`mailto:${personalInfo.email}`}>Say Hello</Button>
           </div>
-          <div className={styles.contactRow}>
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-            >
-              GitHub
-            </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-            >
-              LinkedIn
-            </a>
-          </div>
+          <Text variant="muted" className={styles.contactEmail}>
+            {personalInfo.email}
+          </Text>
+          {visibleSocials.length > 0 && (
+            <div className={styles.contactRow}>
+              {visibleSocials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialLink}
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
         </Section>
       </main>
 
