@@ -1,151 +1,156 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { personalInfo, skills, projects } from "../data";
+import { NavBar } from "@/components/NavBar/NavBar";
+import {
+  Button,
+  Card,
+  Heading,
+  Highlight,
+  Section,
+  Stat,
+  StatGroup,
+  Tag,
+  TagList,
+  Text,
+} from "@/components/ui";
+import { personalInfo, projects, skills, writing } from "../data";
+import styles from "./page.module.css";
+
+/** "2026-09" → "Sep 2026" */
+function formatMonth(yearMonth: string) {
+  const [year, month] = yearMonth.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#writing", label: "Writing" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Home() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <>
-      <div className="bg-gradient"></div>
+      <div className="bg-gradient" />
 
-      <nav className={scrolled ? "scrolled" : ""}>
-        <div className="logo">RS.DEV</div>
-        <ul className="nav-links">
-          <li>
-            <a href="#about">About</a>
-          </li>
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
+      <NavBar logo="RS.DEV" links={navLinks} />
 
       <main>
-        {/* Hero Section */}
-        <section className="hero-section">
-          <div className="hero-content">
-            <h1>
-              Building <span className="highlight">Digital</span> Experiences
-            </h1>
-            <p>{personalInfo.bio}</p>
-            <div className="hero-cta">
-              <a href="#projects" className="btn btn-primary">
-                View Projects
-              </a>
-              <a href="#contact" className="btn btn-secondary">
-                Get in Touch
-              </a>
-            </div>
+        <section className={styles.hero}>
+          <Heading as="h1">
+            Building <Highlight>Digital</Highlight> Experiences
+          </Heading>
+          <Text variant="lead" className={styles.heroLead}>
+            {personalInfo.bio}
+          </Text>
+          <div className={styles.heroCta}>
+            <Button href="#projects">View Projects</Button>
+            <Button href="#contact" variant="secondary">
+              Get in Touch
+            </Button>
           </div>
         </section>
 
-        {/* About & Skills Section */}
-        <section id="about" className="container">
-          <h2 className="section-title">About Me</h2>
-          <div className="about-grid">
-            <div className="about-text">
-              <p>
+        <Section id="about" title="About Me">
+          <div className={styles.aboutGrid}>
+            <div className={styles.aboutText}>
+              <Text>
                 I&apos;m <strong>{personalInfo.name}</strong>, a{" "}
-                {personalInfo.role} based in the digital world. I specialize in
+                {personalInfo.role} ({personalInfo.location}). I specialize in
                 turning complex problems into simple, beautiful, and intuitive
                 designs.
-              </p>
-              <br />
-              <p>
+              </Text>
+              <Text>
                 My approach combines technical proficiency with a keen eye for
                 design, ensuring that every project I work on is not only
                 functional but also visually compelling.
-              </p>
+              </Text>
             </div>
-            <div className="skills-container">
+            <TagList>
               {skills.map((skill) => (
-                <span key={skill.name} className="skill-tag">
-                  {skill.name}
-                </span>
+                <Tag key={skill.name}>{skill.name}</Tag>
               ))}
-            </div>
+            </TagList>
           </div>
-        </section>
+        </Section>
 
-        {/* Projects Grid Section */}
-        <section id="projects" className="container">
-          <h2 className="section-title">Featured Projects</h2>
-          <div className="projects-grid">
+        <Section id="projects" title="Featured Projects">
+          <div className={styles.projectsGrid}>
             {projects.map((project) => (
-              <div key={project.title} className="project-card glass">
-                <div
-                  style={{
-                    position: "relative",
-                    height: "200px",
-                    width: "100%",
-                  }}
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    style={{ objectFit: "cover" }}
-                    className="project-image"
-                  />
-                </div>
-                <div className="project-info">
-                  <h3>{project.title}</h3>
-                  <div className="project-tech">
-                    {project.tech.map((t) => (
-                      <span key={`${project.title}-${t}`} className="tech-item">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <p>{project.description}</p>
-                  <a
-                    href={project.link}
-                    className="btn btn-secondary"
-                    style={{ fontSize: "0.8rem", padding: "0.5rem 1rem" }}
+              <Card
+                key={project.slug}
+                interactive
+                className={styles.projectCard}
+              >
+                <Card.Media>
+                  <Image src={project.image} alt={project.title} fill />
+                </Card.Media>
+                <Card.Body>
+                  <Text variant="muted" className={styles.projectMeta}>
+                    {project.year} · {project.role}
+                  </Text>
+                  <Heading as="h3">{project.title}</Heading>
+                  <Text
+                    variant="muted"
+                    clamp={3}
+                    className={styles.projectDescription}
                   >
+                    {project.tagline}
+                  </Text>
+                  <TagList gap="sm" className={styles.projectTech}>
+                    {project.tech.map((t) => (
+                      <Tag key={t} variant="neutral">
+                        {t}
+                      </Tag>
+                    ))}
+                  </TagList>
+                  <StatGroup className={styles.projectStats}>
+                    {project.results.map((r) => (
+                      <Stat key={r.label} value={r.value} label={r.label} />
+                    ))}
+                  </StatGroup>
+                  <Button href={project.link} variant="secondary" size="sm">
                     Learn More
-                  </a>
-                </div>
-              </div>
+                  </Button>
+                </Card.Body>
+              </Card>
             ))}
           </div>
-        </section>
+        </Section>
 
-        {/* Contact Section */}
-        <section id="contact" className="container contact-section">
-          <h2 className="section-title">Let&apos;s Connect</h2>
-          <p>
+        <Section id="writing" title="Writing">
+          <ul className={styles.writingList}>
+            {writing.map((post) => (
+              <li key={post.title} className={styles.writingItem}>
+                <a href={post.href}>
+                  <span>{post.title}</span>
+                  <time dateTime={post.date} className={styles.writingDate}>
+                    {formatMonth(post.date)}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="contact" title="Let's Connect" centered>
+          <Text>
             Interested in working together or just want to say hi? My inbox is
             always open.
-          </p>
-          <div className="contact-links">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="btn btn-primary"
-            >
-              Say Hello
-            </a>
+          </Text>
+          <div className={styles.contactRow}>
+            <Button href={`mailto:${personalInfo.email}`}>Say Hello</Button>
           </div>
-          <div className="contact-links">
+          <div className={styles.contactRow}>
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-link"
+              className={styles.socialLink}
             >
               GitHub
             </a>
@@ -153,17 +158,16 @@ export default function Home() {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-link"
+              className={styles.socialLink}
             >
               LinkedIn
             </a>
           </div>
-        </section>
+        </Section>
       </main>
 
-      <footer>
+      <footer className={styles.footer}>
         <p>
-          {" "}
           &copy; {new Date().getFullYear()} {personalInfo.name}. All rights
           reserved.
         </p>

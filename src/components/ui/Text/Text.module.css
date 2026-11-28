@@ -1,0 +1,20 @@
+.body {
+  color: var(--color-text);
+}
+
+.lead {
+  font-size: var(--font-size-lead);
+  color: var(--color-text-muted);
+  max-width: 600px;
+}
+
+.muted {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
